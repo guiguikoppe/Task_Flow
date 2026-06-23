@@ -1,53 +1,38 @@
-import Layout from '../components/Layout'
+﻿import Layout from '../components/Layout'
 
 function Dashboard() {
   return (
     <Layout>
-      <h1>Dashboard</h1>
-
-      <br />
-
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns:
-            'repeat(auto-fit, minmax(250px,1fr))',
-          gap: '20px'
-        }}
-      >
-        <div
-          style={{
-            background: '#1e293b',
-            padding: '20px',
-            borderRadius: '12px'
-          }}
-        >
-          <h3>📅 Eventos</h3>
-          <p>0 eventos</p>
+      <section className="page-panel">
+        <div className="section-heading">
+          <div>
+            <h2>Dashboard</h2>
+            <p className="section-subtitle">
+              Visão rápida dos principais indicadores do seu fluxo.
+            </p>
+          </div>
         </div>
 
-        <div
-          style={{
-            background: '#1e293b',
-            padding: '20px',
-            borderRadius: '12px'
-          }}
-        >
-          <h3>✅ Tarefas</h3>
-          <p>0 tarefas</p>
-        </div>
+        <div className="stats-grid">
+          <div className="stat-card">
+            <h3>📅 Eventos</h3>
+            <strong>0</strong>
+            <p className="label-muted">Nenhum evento agendado no momento.</p>
+          </div>
 
-        <div
-          style={{
-            background: '#1e293b',
-            padding: '20px',
-            borderRadius: '12px'
-          }}
-        >
-          <h3>💰 Saldo</h3>
-          <p>R$ 0,00</p>
+          <div className="stat-card">
+            <h3>✅ Tarefas</h3>
+            <strong>0</strong>
+            <p className="label-muted">Sem tarefas ativas hoje.</p>
+          </div>
+
+          <div className="stat-card">
+            <h3>💰 Saldo</h3>
+            <strong>R$ 0,00</strong>
+            <p className="label-muted">Saldo atual registrado no sistema.</p>
+          </div>
         </div>
-      </div>
+      </section>
     </Layout>
   )
 }

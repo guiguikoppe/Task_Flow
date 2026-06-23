@@ -1,21 +1,10 @@
 function Navbar() {
   return (
-    <header
-      style={{
-        height: '70px',
-        background: '#111827',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '0 30px',
-        borderBottom: '1px solid #1f2937'
-      }}
-    >
-      <h2>TaskFlow</h2>
-
+    <header className="navbar">
       <div>
-        <span>👤 Usuário</span>
+        <h2 className="navbar-brand">TaskFlow</h2>
       </div>
+      <div className="navbar-user">👤 Usuário</div>
     </header>
   )
 }

@@ -2,35 +2,24 @@ import { Link } from 'react-router-dom'
 
 function Sidebar() {
   return (
-    <aside
-      style={{
-        width: '250px',
-        background: '#111827',
-        height: '100vh',
-        padding: '20px'
-      }}
-    >
-      <h2 style={{ marginBottom: '40px' }}>
-        TaskFlow
-      </h2>
-
-      <nav
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '20px'
-        }}
-      >
-        <Link to="/dashboard">🏠 Dashboard</Link>
-
-        <Link to="/calendario">📅 Calendário</Link>
-
-        <Link to="/tarefas">✅ Tarefas</Link>
-
-        <Link to="/financas">💰 Finanças</Link>
-
-        <Link to="/perfil">👤 Perfil</Link>
-        
+    <aside className="sidebar">
+      <div className="sidebar-logo">TaskFlow</div>
+      <nav className="sidebar-nav">
+        <Link to="/dashboard" className="sidebar-link">
+          🏠 Dashboard
+        </Link>
+        <Link to="/calendario" className="sidebar-link">
+          📅 Calendário
+        </Link>
+        <Link to="/tarefas" className="sidebar-link">
+          ✅ Tarefas
+        </Link>
+        <Link to="/financas" className="sidebar-link">
+          💰 Finanças
+        </Link>
+        <Link to="/perfil" className="sidebar-link">
+          👤 Perfil
+        </Link>
       </nav>
     </aside>
   )

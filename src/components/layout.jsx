@@ -3,27 +3,12 @@ import Sidebar from './Sidebar'
 
 function Layout({ children }) {
   return (
-    <div
-      style={{
-        display: 'flex'
-      }}
-    >
+    <div className="app-shell">
       <Sidebar />
 
-      <div
-        style={{
-          flex: 1
-        }}
-      >
+      <div className="main-panel">
         <Navbar />
-
-        <main
-          style={{
-            padding: '30px'
-          }}
-        >
-          {children}
-        </main>
+        <main className="main-content">{children}</main>
       </div>
     </div>
   )

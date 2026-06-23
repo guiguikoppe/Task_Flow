@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from 'react'
+import Layout from '../components/Layout'
 
 function Calendario() {
-  const [currentViewDate, setCurrentViewDate] = useState(new Date());
-  const [feriados, setFeriados] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [currentViewDate, setCurrentViewDate] = useState(new Date())
+  const [feriados, setFeriados] = useState([])
+  const [selectedDate, setSelectedDate] = useState(null)
 
   useEffect(() => {
     carregarFeriados(currentViewDate.getFullYear());
@@ -120,207 +120,38 @@ function Calendario() {
     feriados.find(
       (f) =>
         f.date ===
-        `${selectedDate.getFullYear()}-${String(
-          selectedDate.getMonth() + 1
-        ).padStart(2, "0")}-${String(
-          selectedDate.getDate()
-        ).padStart(2, "0")}`
+        `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`
     );
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(135deg, #0f172a, #1e1b4b)",
-        color: "white",
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      {/* HEADER */}
-      <header
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "20px 50px",
-          borderBottom: "1px solid rgba(255,255,255,0.1)",
-        }}
-      >
-        <h2
-          style={{
-            color: "#8b5cf6",
-            fontSize: "2rem",
-          }}
-        >
-          TaskFlow
-        </h2>
-
-      <nav
-          style={{
-            display: 'flex',
-            gap: '30px'
-          }}
-        >
-          <Link
-            to="/"
-            style={{
-              color: 'white',
-              textDecoration: 'none'
-            }}
-          >
-            Home
-          </Link>
-
-          <Link
-            to="/calendario"
-            style={{
-              color: 'white',
-              textDecoration: 'none'
-            }}
-          >
-            Calendário
-          </Link>
-
-          <Link
-            to="/tarefas"
-            style={{
-              color: 'white',
-              textDecoration: 'none'
-            }}
-          >
-            Tarefas
-          </Link>
-
-          <Link
-            to="/financas"
-            style={{
-              color: 'white',
-              textDecoration: 'none'
-            }}
-          >
-            Finanças
-          </Link>
-        </nav>
-
-
-        <div
-          style={{
-            display: "flex",
-            gap: "15px",
-          }}
-        >
-          <Link to="/login">
-            <button
-              style={{
-                padding: "10px 20px",
-                borderRadius: "10px",
-                border: "none",
-                background: "#334155",
-                color: "white",
-                cursor: "pointer",
-              }}
-            >
-              Entrar
-            </button>
-          </Link>
-
-          <Link to="/cadastro">
-            <button
-              style={{
-                padding: "10px 20px",
-                borderRadius: "10px",
-                border: "none",
-                background: "#8b5cf6",
-                color: "white",
-                fontWeight: "bold",
-                cursor: "pointer",
-              }}
-            >
-              Criar Conta
-            </button>
-          </Link>
+    <Layout>
+      <section className="page-panel">
+        <div className="section-heading">
+          <div>
+            <h2>Calendário</h2>
+            <p className="section-subtitle">
+              Veja feriados e selecione dias diretamente no calendário.
+            </p>
+          </div>
         </div>
-      </header>
 
-      {/* CONTEÚDO */}
-      <main
-        style={{
-          flex: 1,
-          padding: "40px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1200px",
-            margin: "0 auto",
-            background: "#0f172a",
-            borderRadius: "25px",
-            padding: "30px",
-            border: "1px solid #334155",
-          }}
-        >
-          {/* MÊS */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "30px",
-            }}
-          >
-            <button
-              onClick={() => mudarMes(-1)}
-              style={{
-                background: "#8b5cf6",
-                border: "none",
-                color: "white",
-                padding: "10px 15px",
-                borderRadius: "10px",
-                cursor: "pointer",
-              }}
-            >
+        <div className="panel-card">
+          <div className="calendar-toolbar">
+            <button className="button-secondary" onClick={() => mudarMes(-1)}>
               ❮
             </button>
-
-            <h1
-              style={{
-                textTransform: "capitalize",
-                fontSize: "2rem",
-              }}
-            >
-              {currentViewDate.toLocaleDateString("pt-BR", {
-                month: "long",
-                year: "numeric",
+            <h3 style={{ margin: 0, textTransform: 'capitalize' }}>
+              {currentViewDate.toLocaleDateString('pt-BR', {
+                month: 'long',
+                year: 'numeric'
               })}
-            </h1>
-
-            <button
-              onClick={() => mudarMes(1)}
-              style={{
-                background: "#8b5cf6",
-                border: "none",
-                color: "white",
-                padding: "10px 15px",
-                borderRadius: "10px",
-                cursor: "pointer",
-              }}
-            >
+            </h3>
+            <button className="button-secondary" onClick={() => mudarMes(1)}>
               ❯
             </button>
           </div>
 
-          {/* DIAS DA SEMANA */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(7, 1fr)",
-              marginBottom: "15px",
-              textAlign: "center",
-              fontWeight: "bold",
-              color: "#cbd5e1",
-            }}
-          >
+          <div className="calendar-weekdays">
             <div>Dom</div>
             <div>Seg</div>
             <div>Ter</div>
@@ -330,68 +161,27 @@ function Calendario() {
             <div>Sáb</div>
           </div>
 
-          {/* CALENDÁRIO */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(7, 1fr)",
-              gap: "10px",
-            }}
-          >
-            {dias}
-          </div>
+          <div className="calendar-grid">{dias}</div>
 
-          {/* INFORMAÇÕES DA DATA */}
           {selectedDate && (
-            <div
-              style={{
-                marginTop: "30px",
-                background: "#1e293b",
-                padding: "25px",
-                borderRadius: "20px",
-              }}
-            >
-              <h2>
-                {selectedDate.toLocaleDateString("pt-BR")}
-              </h2>
-
-              {feriadoSelecionado ? (
-                <>
-                  <h3
-                    style={{
-                      color: "#a78bfa",
-                    }}
-                  >
-                    🎉 {feriadoSelecionado.name}
-                  </h3>
-
-                  <p>
-                    Esta data é um feriado nacional.
-                  </p>
-                </>
-              ) : (
-                <p>
-                  Nenhum feriado cadastrado para esta data.
-                </p>
-              )}
+            <div style={{ marginTop: '24px' }}>
+              <div className="panel-card">
+                <h3>{selectedDate.toLocaleDateString('pt-BR')}</h3>
+                {feriadoSelecionado ? (
+                  <>
+                    <h4 style={{ color: '#a78bfa' }}>🎉 {feriadoSelecionado.name}</h4>
+                    <p>Esta data é um feriado nacional.</p>
+                  </>
+                ) : (
+                  <p>Nenhum feriado cadastrado para esta data.</p>
+                )}
+              </div>
             </div>
           )}
         </div>
-      </main>
-
-      {/* FOOTER */}
-      <footer
-        style={{
-          textAlign: "center",
-          padding: "20px",
-          borderTop: "1px solid rgba(255,255,255,0.1)",
-          color: "#94a3b8",
-        }}
-      >
-        © 2026 TaskFlow — Organize sua vida com eficiência.
-      </footer>
-    </div>
-  );
+      </section>
+    </Layout>
+  )
 }
 
-export default Calendario;
+export default Calendario
